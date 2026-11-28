@@ -5,17 +5,25 @@ Patch changes:
 
 TODO:
 
-- give a skillchip reward if there isn't one and the skillchip tutorial step isn't completed
-
 - filter box help text
-
-- double click to move mod?
 
 - hover effect on socket when mousing over it when installed
 
 - limit the width of the portal screen?
 
 - dev menu - set component counts
+
+
+Bitnode
+- SF1 (or in BN16)
+  - Unlocks corrupted netrunning
+  - Uncaps deck level 16 -> 26
+- SF2
+  - +4 mod storage
+  - +10% trace cooldown
+- SF3
+  - 30% discount / creation speed boost for cyberdeck
+  - +5% trace cooldown
 
 
 
@@ -42,12 +50,6 @@ TODO LATER:
   - battery gets more red
   - gold rewards
   - threat level matches threat color
-
-- BN
-  - rewards
-    - starting netrunning level?
-    - rack extension cap up?
-    - deck level cap increase?
 
 - when creating a module, make an IP or module VIN that can be used to create the module again later
 
@@ -189,27 +191,7 @@ challenge ideas from playtest feedback:
   - Hook: prestigeCyberdeck(prestigeBitnode = false) - check getChargedModuleIDs().length >= 5 (panel + 4) before
     anything else runs. Lower priority: only fires once per install, so it's a slow teach.
 
-Confusions from the thread that are already covered by an existing challenge or an idea above:
 
-- Firewalls are passable, just slow (Hallowed Sept 20 "This is cruel"; gmcew Nov 15 routed around them for weeks).
-  Covered by Battering Ram. Consider moving it earlier in the order and adding "you can walk through pink" to
-  the hint.
-- Depowering a rack extension ejects its mods (DIGI7 Nov 2; AnIncrementalGamer63 Sept 18). Covered by Big Deck's hint.
-- Same-color wires can't cross and covered sockets gray out (princess_fox Sept 20). Covered by Full House's hint.
-- Netrunning does not count as a component source (DIGI7 Nov 2). Covered by Supplier's reworded description.
-- Right-click flags a group (DIGI7 Nov 2 "only discovered you could mark trapped things from the challenge").
-  Covered by Bomb Squad. This is the proof that challenge hints work as the extended tutorial.
-- Picking a target per run and what each specializes in (AnIncrementalGamer63 Oct 5). Covered by Espionage above.
-- Ending a run early vs. running the battery dry (princess_fox Sept 18). Covered by Efficient above.
-- Scrapping the starting skillchip soft-locks the tutorial step (DIGI7 Nov 2). Not a challenge, but the tutorial
-  should either exclude starting mods from salvage until consumed or accept any later skillchip.
-
-Not challenge-shaped, but repeated enough to note for docs:
-
-- start() vs getStatus() look like the same call (DIGI7 Nov 7). getStatus() is not discoverable from start()'s docs.
-- coordinates are [y, x] in getStatus() but x/y fields on grid entities (DIGI7 Nov 15; gmcew Nov 15).
-- getGrid() groups answered "why can't I see connections" (AnIncrementalGamer63 Sept 19), but the docs don't say
-  group ids are how you find them.
 
 
 Cyberdeck Expansion
