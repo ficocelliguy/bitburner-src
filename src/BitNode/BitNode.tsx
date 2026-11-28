@@ -304,7 +304,7 @@ export function initBitNodes() {
           <li>Level 2: Ability to short stocks in other BitNodes</li>
           <li>Level 3: Ability to use limit/stop orders in other BitNodes</li>
         </ul>
-        This Source-File also increases your hacking growth multipliers by:
+        This Source-File also increases your grow() power multiplier by:
         <ul>
           <li>Level 1: 12%</li>
           <li>Level 2: 18%</li>
@@ -341,10 +341,10 @@ export function initBitNodes() {
           <li>Level 3: Grants a highly-upgraded Hacknet Server when entering a new BitNode</li>
         </ul>
         (Note that the Level 3 effect of this Source-File only applies when entering a new BitNode, NOT when installing
-        augmentations)
+        augmentations.)
         <br />
         <br />
-        This Source-File also increases hacknet production and reduces hacknet costs by:
+        This Source-File also increases Hacknet production and reduces Hacknet costs by:
         <ul>
           <li>Level 1: 12%</li>
           <li>Level 2: 18%</li>
@@ -558,8 +558,7 @@ export function initBitNodes() {
   );
 }
 
-export const defaultMultipliers = new BitNodeMultipliers();
-Object.freeze(defaultMultipliers);
+export const defaultMultipliers = Object.freeze(new BitNodeMultipliers());
 
 export function getBitNodeMultipliers(n: number, lvl: number): BitNodeMultipliers {
   switch (n) {
@@ -951,6 +950,7 @@ export function getBitNodeMultipliers(n: number, lvl: number): BitNodeMultiplier
         ScriptHackMoney: dec,
         CodingContractMoney: dec,
         DarknetMoneyMultiplier: dec,
+        DarknetLabyrinthRewardsTheRedPill: 0,
 
         ClassGymExpGain: dec,
         CompanyWorkExpGain: dec,

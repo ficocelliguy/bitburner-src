@@ -77,16 +77,24 @@ export const calculateAuthenticationTime = (
   const applyUnderleveledFactor = person.skills.charisma <= chaRequired && darknetServerData.depth > 1;
   const underleveledFactor = applyUnderleveledFactor ? 1.5 + (chaRequired + 50) / (person.skills.charisma + 50) : 1;
   const hasBootsFactor = Player.hasAugmentation(AugmentationName.TheBoots) ? 0.8 : 1;
-  const hasSf15_2Factor = Player.activeSourceFileLvl(15) > 2 ? 0.8 : 1;
+  const hasSf15_2Factor = Player.activeSourceFileLvl(15) >= 2 ? 0.8 : 1;
+  const intelligenceFactor = 1 / calculateIntelligenceBonus(person.skills.intelligence, 0.25);
 
   const time =
-    baseTime * skillFactor * backdoorFactor * underleveledFactor * hasBootsFactor * hasSf15_2Factor * threadsFactor;
+    baseTime *
+    skillFactor *
+    backdoorFactor *
+    underleveledFactor *
+    hasBootsFactor *
+    hasSf15_2Factor *
+    threadsFactor *
+    intelligenceFactor;
 
   // Add extra time for timing attack server, per correct character
   const sharedChars = darknetServerData.modelId === ModelIds.TimingAttack ? correctCharsInPassword : 0;
   const sharedCharsExtraTime = sharedChars * 50 * threadsFactor;
 
-  return time * calculateIntelligenceBonus(person.skills.intelligence, 0.25) + sharedCharsExtraTime;
+  return time + sharedCharsExtraTime;
 };
 
 export const getBackdoorAuthTimeDebuff = () => {
@@ -255,8 +263,20 @@ export const setStasisLink = (ctx: NetscriptContext, server: DarknetServer, shou
   };
 };
 
+export const getServerMigrationChargeValue = (
+  darknetServerData: DarknetServerData | DarknetServerDetails,
+  player: IPerson = Player,
+  threads = 1,
+) => {
+  const chargeIncrease =
+    ((player.skills.charisma + 500) / (darknetServerData.difficulty * 200 + 1000)) * 0.01 * threads;
+
+  return chargeIncrease;
+};
+
 export const chargeServerMigration = (server: DarknetServer, threads = 1) => {
-  const chargeIncrease = ((Player.skills.charisma + 500) / (server.difficulty * 200 + 1000)) * 0.01 * threads;
+  const chargeIncrease = getServerMigrationChargeValue(server, Player, threads);
+
   const xpGained = Player.mults.charisma_exp * 5 * threads * server.difficulty;
   Player.gainCharismaExp(xpGained);
   const currentCharge = DarknetState.migrationInductionServers.get(server.hostname) ?? 0;

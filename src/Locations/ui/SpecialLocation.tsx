@@ -21,8 +21,7 @@ import { AugmentationName, CompletedProgramName, FactionName, LocationName, Toas
 import { Factions } from "../../Faction/Factions";
 import { joinFaction } from "../../Faction/FactionHelpers";
 
-import { Router } from "../../ui/GameRoot";
-import { Page } from "../../ui/Router";
+import { Page, Router } from "../../ui/Router";
 import { Player } from "@player";
 
 import { dialogBoxCreate } from "../../ui/React/DialogBox";
@@ -280,9 +279,9 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
         <>
           <Typography>
             <i>
-              Allison "Mother" Stanek: ..can ...you hear them too ...? Come now, don't be shy and let me get a closer
+              Allison "Mother" Stanek: ...can ...you hear them too...? Come now, don't be shy and let me get a closer
               look at you. Yes wonderful, I see my creation has taken root without consequence or much ill effect it
-              seems. Curious, Just how much of a machine's soul do you house in that body?
+              seems. Curious, just how much of a machine's soul do you house in that body?
             </i>
           </Typography>
           <br />
@@ -480,6 +479,13 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
     }
     case LocationName.Void: {
       // Reserved for special content such as easter eggs.
+      // Player.giveAchievement() may render a toast while React is rendering this component. This causes a state update
+      // during rendering, which triggers the following React warning: "Cannot update during an existing state
+      // transition (such as within `render`). Render methods should be a pure function of props and state."
+      // Therefore, we defer the call until after the current render completes.
+      setTimeout(() => {
+        Player.giveAchievement("THE_VOID");
+      }, 0);
       return <></>;
     }
     default:
