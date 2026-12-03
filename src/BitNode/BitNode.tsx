@@ -556,6 +556,39 @@ export function initBitNodes() {
       </>
     ),
   );
+  BitNodes.BitNode16 = new BitNode(
+    16,
+    "The Hard-Wired Mind",
+    "The old net never truly died",
+    (
+      <>
+        <br />
+        The sky above is the color of television, tuned to a dead channel. Your deck hums at your side, a custom rack of
+        mods hand-wired into a rugged keyboard and neural interface. Augments spark as you prepare to dive.
+        <br />
+        <br />
+        In this bitnode, the full power of the Cyberdeck is unlocked. You will have to make hard choices and accept debuffs
+        in exchange for power, as you hand-wire together a unique set of mods to create a deck that is truly your own.
+        <br />
+        <br />
+        Rumor has it a way was finally found through the Blackwall to the old net, long abandoned. Sure, many netrunners
+        never make it back, but there's powerful and unique mods out there, if you survive.
+        <br />
+        <br />
+        {upgradeTextForBN(16)}
+      </>
+    ),
+    (
+      <>
+        This Source-File grants the following benefits:
+        <ul>
+          <li>Level 1: Uncaps the maximum deck level limit, to allow upgrades beyond level 16</li>
+          <li>Level 2: Reduces netrun cooldown by 10%, and adds +4 mod storage</li>
+          <li>Level 3: Reduces netrun cooldown by 5%, and cyberdeck price and crafting speed by 30%</li>
+        </ul>
+      </>
+    ),
+  );
 }
 
 export const defaultMultipliers = Object.freeze(new BitNodeMultipliers());
@@ -1114,6 +1147,10 @@ export function getBitNodeMultipliers(n: number, lvl: number): BitNodeMultiplier
 
         WorldDaemonDifficulty: 2,
       });
+    }
+    case 16: {
+      // TODO-fico
+      return new BitNodeMultipliers({});
     }
     default: {
       throw new Error("Invalid BitNodeN");
